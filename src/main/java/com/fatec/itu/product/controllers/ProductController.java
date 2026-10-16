@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,8 +20,11 @@ import com.fatec.itu.product.dtos.ProductRequest;
 import com.fatec.itu.product.dtos.ProductResponse;
 import com.fatec.itu.product.services.ProductService;
 
+import jakarta.validation.Valid;
+
 //Definindo que é um controller, fazendo conseguir lidar com chamadas http
 @RestController 
+@CrossOrigin // Libera todos os domínios acessarem a API
 @RequestMapping ("/products")
 public class ProductController {
 
@@ -56,7 +60,7 @@ public class ProductController {
 
      @PostMapping
      //Passa um produto no corpo da requisição e devolve um produto no corpo da resposta
-    public ResponseEntity<ProductResponse> save(@RequestBody ProductRequest product)
+    public ResponseEntity<ProductResponse> save(@Valid @RequestBody ProductRequest product)
     {
         ProductResponse p = service.save(product);
        
@@ -74,7 +78,7 @@ public class ProductController {
 
     @PutMapping("{id}")
     public ResponseEntity<Void> update(@PathVariable long id,//Passa o ID do produto e os dados
-                                       @RequestBody ProductRequest product)
+                                       @Valid @RequestBody ProductRequest product)
     {
             service.update(product, id);
             // Vai retornar o estado code - No Content (204)
